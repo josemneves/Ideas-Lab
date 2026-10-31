@@ -22,8 +22,8 @@ e abre http://localhost:8080.
 3. Preenche `handle`, `name`, `pitch`, `problem`, `status`, `date`, `live`, `image`, etc.
    `image: { light: '…', dark: '…' }` faz o preview mudar com o modo claro/escuro de quem visita.
 
-O último projeto da lista aparece em destaque no topo da página (muda com `SITE.featured`).
-Os espaços vazios da grelha são preenchidos com cartões "CLASSIFIED" até completar a linha.
+A página inicial abre com a frase de `SITE.statement` (a palavra entre `*asteriscos*` fica a laranja) e logo
+abaixo o índice de projetos: ao passar o rato por cada linha aparece o preview do site.
 
 ## O terminal
 

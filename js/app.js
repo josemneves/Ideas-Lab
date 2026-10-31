@@ -19,9 +19,8 @@
   function month(d) { var m = /^(\d{4})-(\d{2})/.exec(d || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : '—'; }
   function status(p) { return STATUS[p.status] || p.status || ''; }
   function lines(name) { return esc(name).split(' ').join('<br>'); }
-  function featured() { return byHandle[SITE.featured] || PROJECTS[PROJECTS.length - 1]; }
-
-  var ARROW_DOWN = '<svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 1v13.5M1 9.5l5 5 5-5"/></svg>';
+  // "I build *small* tools" -> the starred word becomes the orange accent
+  function statement(s) { return esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>'); }
 
   /* ---------------------------------------------------------------- tiles */
 
@@ -53,25 +52,46 @@
 
   /* ---------------------------------------------------------------- views */
 
+  // Numbered project list. Hovering a row shows its preview next to the cursor
+  // (bindPeek); on touch screens each row carries a small preview instead.
+  function projectList(withClassified) {
+    var rows = PROJECTS.map(function (p) {
+      return '<a class="prow" href="#/projects/' + p.handle + '" data-peek="' + p.index + '">' +
+        '<span class="mono prow__num">' + num(p.index) + '</span>' +
+        '<span class="prow__name">' + esc(p.name) + '</span>' +
+        '<span class="prow__pitch">' + esc(p.pitch) + '</span>' +
+        '<span class="mono status status--' + esc(p.status) + '">' + status(p) + '</span>' +
+        '<span class="mono prow__date">' + month(p.date) + '</span>' +
+        '<span class="prow__arr" aria-hidden="true">→</span>' +
+        '<span class="prow__thumb">' + Art.shot(p) + '</span></a>';
+    });
+    var peeks = PROJECTS.map(function (p) { return '<div class="peek__item" data-peek="' + p.index + '">' + Art.shot(p) + '</div>'; });
+    if (withClassified) {
+      var i = PROJECTS.length;
+      rows.push('<button class="prow prow--classified" data-action="classified" data-idx="' + num(i) + '" data-peek="c">' +
+        '<span class="mono prow__num">' + num(i) + '</span>' +
+        '<span class="prow__name">Classified</span>' +
+        '<span class="prow__pitch">Next idea. Not ready to be seen.</span>' +
+        '<span class="mono status status--building">Sealed</span>' +
+        '<span class="mono prow__date">—</span>' +
+        '<span class="prow__arr" aria-hidden="true">→</span></button>');
+      peeks.push('<div class="peek__item" data-peek="c">' + Art.classified(i + 3) + '</div>');
+    }
+    return '<div class="plist">' + rows.join('') + '</div>' +
+      '<div class="peek" aria-hidden="true">' + peeks.join('') + '</div>';
+  }
+
   function viewLanding() {
-    var f = featured();
-    return '<section class="hero">' +
-      '<div class="hero__media">' + Art.picture(f, '', false) + '</div>' +
-      '<div class="hero__veil"></div>' +
-      '<div class="hero__tag mono"><span>' + esc(SITE.name) + ' — ' + esc(SITE.tagline) + '</span><span>' + num(PROJECTS.length - 1) + ' projects</span></div>' +
-      '<div class="hero__type">' +
-        '<span class="hero__season">S. 2026</span>' +
-        '<span class="hero__kicker mono">Latest — ' + num(f.index) + ' · ' + status(f) + '</span>' +
-        '<h1 class="hero__title">' + lines(f.name) + '</h1>' +
-      '</div>' +
-      '<div class="hero__side">' +
-        '<p class="hero__pitch">' + esc(f.pitch) + '</p>' +
-        '<div class="hero__actions">' +
-          '<a class="hero__shop" href="#/projects/' + f.handle + '">View project →</a>' +
-          '<button class="hero__shop" data-action="scroll">All projects ' + ARROW_DOWN + '</button>' +
-        '</div>' +
-      '</div>' +
-      '</section>' + grid(PROJECTS, 3) + footer();
+    return '<section class="lead">' +
+      '<div class="lead__top mono"><span>' + esc(SITE.name) + ' — ' + esc(SITE.tagline) + '</span>' +
+        '<span>' + num(PROJECTS.length - 1) + ' projects · since ' + month(PROJECTS[0].date) + '</span></div>' +
+      '<h1 class="lead__statement">' + statement(SITE.statement) + '<span class="lead__cursor" aria-hidden="true"></span></h1>' +
+      '<p class="lead__sub">' + esc(SITE.statementSub) + '</p>' +
+      '</section>' +
+      '<section id="index">' +
+        '<div class="section-head mono"><span>Index</span><span>' + num(PROJECTS.length - 1) + ' projects</span></div>' +
+        projectList(true) +
+      '</section>' + footer();
   }
 
   function viewProject(p) {
@@ -133,16 +153,6 @@
       return '<li><span class="mono">' + num(i) + '</span><div><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div></li>';
     }).join('');
 
-    var index = PROJECTS.map(function (p) {
-      return '<a class="irow" href="#/projects/' + p.handle + '">' +
-        '<span class="mono irow__num">' + num(p.index) + '</span>' +
-        '<span class="irow__name">' + esc(p.name) + '</span>' +
-        '<span class="irow__pitch">' + esc(p.pitch) + '</span>' +
-        '<span class="mono status status--' + esc(p.status) + '">' + status(p) + '</span>' +
-        '<span class="mono irow__date">' + month(p.date) + '</span>' +
-        '<span class="irow__arr">→</span></a>';
-    }).join('');
-
     return '<section class="about">' +
       '<header class="about__head"><h1>About</h1><span class="mono">' + num(PROJECTS.length - 1) + ' projects · since ' + month(PROJECTS[0].date) + '</span></header>' +
       '<div class="about__hero">' +
@@ -155,7 +165,7 @@
         '<div class="about__col"><span class="pdp__label mono">Elsewhere</span><dl class="specs">' + links + '</dl></div>' +
       '</div>' +
       '<div class="section-head mono"><span>Index</span><span>' + PROJECTS.length + ' total</span></div>' +
-      '<div class="about__index">' + index + '</div>' +
+      '<div class="about__index">' + projectList(false) + '</div>' +
       '<p class="about__hint mono">Some pages are not linked from anywhere. The terminal knows the way.</p>' +
       '</section>';
   }
@@ -198,6 +208,7 @@
     window.scrollTo(0, 0);
     void view.offsetWidth; // restart the fade-in animation
     view.classList.add('is-in');
+    bindPeek();
 
     document.title = r.title === SITE.name ? SITE.name : r.title + ' — ' + SITE.name;
     document.querySelectorAll('[data-nav]').forEach(function (a) { a.classList.toggle('is-active', a.dataset.nav === r.nav); });
@@ -215,6 +226,39 @@
   }
 
   function go(path) { if (path !== currentPath()) location.hash = '#' + path; }
+
+  // Floating preview that follows the cursor over the project list (mouse only)
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function bindPeek() {
+    var list = view.querySelector('.plist'), peek = view.querySelector('.peek');
+    if (!list || !peek || !finePointer.matches) return;
+    var x = 0, y = 0, tx = 0, ty = 0, raf = 0, shown = false;
+
+    function place() { peek.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }
+    function step() {
+      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+      place();
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    }
+    function show(key) {
+      peek.querySelectorAll('.peek__item').forEach(function (el) { el.classList.toggle('is-on', el.dataset.peek === key); });
+      peek.classList.toggle('is-on', key != null);
+      if (key == null) shown = false;
+    }
+
+    list.addEventListener('mousemove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!shown || calm.matches) { x = tx; y = ty; place(); shown = true; return; }
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    list.addEventListener('mouseover', function (e) {
+      var row = e.target.closest('[data-peek]');
+      if (row) show(row.dataset.peek);
+    });
+    list.addEventListener('mouseleave', function () { show(null); });
+  }
 
   /* ------------------------------------------------ terminal: ls / cd / open */
 
@@ -348,7 +392,6 @@
     var t = e.target.closest('[data-action]');
     if (!t) return;
     var a = t.dataset.action;
-    if (a === 'scroll') document.getElementById('index').scrollIntoView({ behavior: 'smooth' });
     if (a === 'visit') Term.log('opening ' + Art.host(t.href));
     if (a === 'classified') {
       Term.log('request: /projects/' + t.dataset.idx);

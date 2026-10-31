@@ -3,8 +3,6 @@
    -------------------------------------------------------------
    Para adicionar um projeto: copia um objeto de PROJECTS e cola-o
    no FIM da lista. A numeração (01, 02...) segue esta ordem.
-   O último projeto da lista aparece em destaque no topo da página
-   (ou escolhe outro em SITE.featured).
 
    - handle:  nome curto para o URL (#/projects/<handle>), só letras, números e "-"
    - status:  "live" | "building" | "prototype" | "paused"
@@ -23,7 +21,9 @@ window.SITE = {
   intro:
     'I build small tools around problems I run into, put them online, ' +
     'and write down what I learn. This is the index of everything I have shipped so far.',
-  featured: '', // handle do projeto em destaque; vazio = o último da lista
+  // frase grande da página inicial; a palavra entre *asteriscos* fica a laranja
+  statement: 'I build small tools for *problems* I run into.',
+  statementSub: 'Then I put them online and write down what I learn. This is the index of everything I have shipped so far.',
   principles: [
     ['Start from a real problem', 'Every project begins with something I ran into myself, not with a technology I wanted to try.'],
     ['Private by default', 'No accounts and no tracking. Where possible, your data never leaves your device.'],
