@@ -35,6 +35,11 @@ window.PROJECTS = [
     live: 'https://peptideatlas-delta.vercel.app'
   },
   {
+    name: 'Tecla',
+    pitch: 'A typewriter under a desk lamp, for writing with nothing else in the way. Works offline.',
+    live: 'https://tecla-three.vercel.app/'
+  },
+  {
     name: 'Instagram Photo Curator',
     pitch: 'Turns a folder of photos into numbered contact sheets, so the best ones are quick to find. Originals are never touched.',
     live: '',
