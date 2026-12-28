@@ -70,12 +70,25 @@ a { color: inherit; text-decoration: none; }
 .i .spot { position: absolute; left: 50%; top: .09em; margin-left: -.075em; }
 .name > .spot { margin-left: .06em; }
 
+/* the click on the name: a blue circle grows from the square (js/app.js) */
+.flood {
+  position: fixed;
+  inset: 0;
+  background: #105BFF;
+  animation: flood .62s cubic-bezier(.6, 0, .3, 1) both;
+}
+@keyframes flood {
+  from { clip-path: circle(0 at var(--x) var(--y)); }
+  to { clip-path: circle(var(--r) at var(--x) var(--y)); }
+}
+
 .dot {
   position: fixed;
   left: 0; top: 0;
   width: 10px; height: 10px;
   background: var(--orange);
   transform-origin: 0 0;
+  z-index: 1; /* stays lit above the blue */
   pointer-events: none;
 }
 

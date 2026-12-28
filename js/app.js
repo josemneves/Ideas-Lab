@@ -28,7 +28,7 @@
 
   page.innerHTML =
     '<section class="home" id="home"><div class="fade">' +
-      '<h1 class="name" aria-label="' + esc(SITE.name) + '">' + dotted(SITE.name) + '</h1>' +
+      '<h1 class="name"><a class="me" id="me" href="me/" aria-label="' + esc(SITE.name) + ', about me">' + dotted(SITE.name) + '</a></h1>' +
       '<p class="note">' + esc(SITE.line) + '</p>' +
     '</div></section>' +
     '<section class="projects" id="projects" aria-label="Projects">' + PROJECTS.map(project).join('') + '</section>';
@@ -81,6 +81,24 @@
     var target = inProjects ? blocks[0] : blocks[1];
     if (target) target.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
   });
+
+  /* ------------------- the name: blue floods out of the square, then /me */
+
+  var flood = null;
+  document.getElementById('me').addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || calm.matches || flood) return;
+    e.preventDefault();
+    var href = this.href, r = dot.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    flood = document.createElement('div');
+    flood.className = 'flood';
+    flood.style.setProperty('--x', x + 'px');
+    flood.style.setProperty('--y', y + 'px');
+    flood.style.setProperty('--r', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 'px');
+    document.body.appendChild(flood);
+    setTimeout(function () { window.location.href = href; }, 620);
+  });
+  // coming back with the browser's back button must not leave the page blue
+  window.addEventListener('pageshow', function () { if (flood) { flood.remove(); flood = null; } });
 
   /* ------------------------------------ secret words, typed anywhere */
 

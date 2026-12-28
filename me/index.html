@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#105BFF">
+  <meta name="description" content="José Maria: socials, takes, projects, writings, journey and recommendations.">
+  <title>José Maria</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/me.css">
+</head>
+<body class="blue">
+  <div id="cover" class="cover">
+    <div class="beam" id="beam" aria-hidden="true"><svg viewBox="0 -500 2000 1000" width="2000" height="1000">
+      <defs>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <path d="M0-14 2000-430V430L0 14Z" fill="url(#g)" opacity=".5"/>
+      <path d="M0-12 2000-250V250L0 12Z" fill="url(#g)"/>
+    </svg></div>
+    <div class="art sea" data-art="sea" aria-hidden="true"></div>
+    <div class="tower" aria-hidden="true"><div class="art" data-art="lighthouse"></div><span class="lamp" id="lamp"></span></div>
+    <div class="hello">
+      <p class="ola">olá, I’m</p>
+      <h1 id="who"></h1>
+      <nav aria-label="Sections"><ul id="menu"></ul></nav>
+    </div>
+    <a class="home" href="/">← front page</a>
+  </div>
+
+  <div id="paper" class="paper" hidden>
+    <header class="bar">
+      <a class="brand" id="brand" href="#"></a>
+      <nav aria-label="Sections"><ul id="tabs"></ul></nav>
+      <a class="close" href="#" aria-label="Back to the lighthouse"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+    </header>
+    <main id="page"></main>
+    <footer class="foot"><a href="#">← back to the lighthouse</a></footer>
+  </div>
+
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script src="/js/data.js"></script>
+  <script src="/js/me.js"></script>
+</body>
+</html>
