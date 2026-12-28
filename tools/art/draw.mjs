@@ -38,7 +38,7 @@ for (const [name, svg] of Object.entries(svgs)) {
     }
     g.putImageData(d, 0, 0);
     return c.toDataURL('image/webp', 0.72);
-  }, { svg, scale: svg.includes('width="800"') ? 1.1 : 1.25, calm: ['lighthouse', 'sea', 'map-lisbon'].includes(name) });
+  }, { svg, scale: svg.includes('width="800"') ? 1.1 : 1.25, calm: ['lighthouse', 'sea', 'castaway', 'map-lisbon'].includes(name) });
   const buf = Buffer.from(url.split(',')[1], 'base64');
   writeFileSync(join(out, name + '.webp'), buf);
   console.log(name, Math.round(buf.length / 1024) + ' KB');

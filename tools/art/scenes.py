@@ -679,6 +679,21 @@ def lighthouse():
     return p
 
 
+def castaway():
+    """The bottle that washes up on the cover. Light ink, like the lighthouse."""
+    p = Pen(420, 260, 191); a = -.42
+    def T(q): return [(196 + x * math.cos(a) - y * math.sin(a), 140 + x * math.sin(a) + y * math.cos(a)) for x, y in q]
+    p.poly(T(p.bez((-120, -44), (-142, -42), (-142, 42), (-120, 44)) + [(52, 44)] + p.bez((52, 44), (86, 42), (92, 18), (114, 17)) + [(152, 17), (152, -17), (114, -17)] + p.bez((114, -17), (92, -18), (86, -42), (52, -44))), .22, 7)
+    p.poly(T([(148, -22), (160, -22), (160, 22), (148, 22)]), 1, 4); p.poly(T([(160, -14), (186, -12), (186, 12), (160, 14)]), 1, 4)
+    p.poly(T([(-84, -24), (34, -27), (38, 24), (-80, 27)]), 1, 4)
+    for i, L in enumerate((78, 90, 64)):
+        p.line(T([(-68, -11 + i * 12), (-68 + L, -13 + i * 12)]), 4.5, W, .6)
+    p._shape([(20, 222), (90, 206), (180, 214), (270, 202), (400, 210), (400, 260), (20, 260)], W)
+    for y, x, L in ((212, 26, 170), (206, 214, 160), (234, 80, 220)):
+        p.line([(x + L * i / 20, y + 6 * math.sin(i * .9)) for i in range(21)], 6, taper=True)
+    return p
+
+
 def sea():
     """Repeats sideways: every wave has a whole number of periods."""
     p = Pen(1200, 260, 171); w = 1200
@@ -717,5 +732,5 @@ def lisbon_map():
 
 SCENES = dict(lisbon=lisbon, amsterdam=amsterdam, bridge=bridge, milan=milan, utrecht=utrecht, london=london, desk=desk,
               leuven=leuven, cap=cap, flask=flask, imperial=imperial, belem=belem, thames=thames, bottle=bottle,
-              seagull=seagull, shipyard=shipyard, quill=quill, compass=compass, shelf=shelf, lighthouse=lighthouse, sea=sea)
+              seagull=seagull, shipyard=shipyard, quill=quill, compass=compass, shelf=shelf, lighthouse=lighthouse, sea=sea, castaway=castaway)
 SCENES['map-lisbon'] = lisbon_map

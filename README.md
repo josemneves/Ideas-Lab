@@ -18,6 +18,8 @@ Tudo está em `js/data.js`, com instruções em cada bloco: nome, projetos, rede
 - **journey**: `turn: true` marca o caminho que acaba e recomeça a laranja; `pair` põe duas etapas ao mesmo tempo.
 - **guias**: `at: [x, y]` é a posição no mapa em %. Um guia sem `lists` aparece como "still being written".
 
+- **segredo**: clicar na casa ao lado do farol (no telemóvel, na porta do farol) acende a luz e faz aparecer uma garrafa no mar. A mensagem está em `BOTTLE`.
+
 ### Desenhos
 
 São feitos por código em `tools/art/scenes.py` e guardados em `me/art/`. A cor vem do CSS.

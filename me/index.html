@@ -23,7 +23,15 @@
       <path d="M0-12 2000-250V250L0 12Z" fill="url(#g)"/>
     </svg></div>
     <div class="art sea" data-art="sea" aria-hidden="true"></div>
-    <div class="tower" aria-hidden="true"><div class="art" data-art="lighthouse"></div><span class="lamp" id="lamp"></span></div>
+    <div class="tower">
+      <div class="art" data-art="lighthouse" aria-hidden="true"></div><span class="lamp" id="lamp"></span>
+      <span class="glow window"></span><span class="glow door"></span>
+      <svg class="smoke" viewBox="0 0 80 120" aria-hidden="true"><path d="M36 118C18 98 56 88 38 66S20 40 40 22"/><path d="M50 116C40 98 68 84 56 64S50 44 62 34"/></svg>
+      <button class="knock house" type="button" aria-label="The keeper’s house" aria-pressed="false"></button>
+      <button class="knock gate" type="button" aria-label="The lighthouse door" aria-pressed="false"></button>
+    </div>
+    <button class="castaway" id="castaway" type="button" aria-label="A bottle with a message" hidden><span class="art" data-art="castaway" aria-hidden="true"></span></button>
+    <p class="sr" id="news" role="status"></p>
     <div class="hello">
       <p class="ola">olá, I’m</p>
       <h1 id="who"></h1>
@@ -41,6 +49,8 @@
     <main id="page"></main>
     <footer class="foot"><a href="#">← back to the lighthouse</a></footer>
   </div>
+
+  <dialog class="note" id="note" aria-labelledby="note-title"></dialog>
 
   <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
   <script src="/js/data.js"></script>

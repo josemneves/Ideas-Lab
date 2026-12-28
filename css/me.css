@@ -43,7 +43,8 @@ h1:focus { outline: none; }
 /* ---------------------------------------------------------------- cover */
 
 .cover { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
-.hello { position: relative; z-index: 2; padding: clamp(56px, 15vh, 170px) var(--edge) 150px; }
+.hello { position: relative; z-index: 4; width: fit-content; pointer-events: none; /* its margins must not cover the sea */ padding: clamp(56px, 15vh, 170px) var(--edge) 150px; }
+.hello > * { pointer-events: auto; }
 .ola { font-size: clamp(19px, 1.7vw, 25px); font-style: italic; }
 .hello h1 { display: inline-block; font-size: clamp(48px, 6.4vw, 104px); letter-spacing: -.02em; margin: 2px 0 clamp(26px, 5vh, 54px); }
 #menu a {
@@ -66,18 +67,51 @@ h1:focus { outline: none; }
 #menu a.lit { transform: translateX(30px); }
 #menu a.lit::before { transform: scale(1); }
 
-.tower { position: absolute; z-index: 1; right: clamp(-90px, -2vw, 0px); bottom: 0; height: min(92vh, 900px); height: min(92svh, 900px); aspect-ratio: 3 / 4; pointer-events: none; }
+.tower { position: absolute; z-index: 3; right: clamp(-90px, -2vw, 0px); bottom: 0; height: min(92vh, 900px); height: min(92svh, 900px); aspect-ratio: 3 / 4; pointer-events: none; }
 .tower .art { width: 100%; height: 100%; }
 .lamp { position: absolute; left: 62.2%; top: 19.3%; width: 3.3%; aspect-ratio: 1; margin: -1.65% 0 0 -1.65%; background: var(--orange); }
 .sea { position: absolute; left: 0; right: 0; bottom: -40px; height: 170px; opacity: .75; -webkit-mask-size: 785px 170px; mask-size: 785px 170px; -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x; animation: swell 9s ease-in-out infinite alternate; }
 @keyframes swell { to { -webkit-mask-position: calc(50% + 46px) 6px; mask-position: calc(50% + 46px) 6px; } }
 
-.beam { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translate(var(--x, 80vw), var(--y, 20vh)) rotate(var(--a, 196deg)); }
+.beam { position: absolute; z-index: 2; pointer-events: none; left: 0; top: 0; width: 0; height: 0; transform: translate(var(--x, 80vw), var(--y, 20vh)) rotate(var(--a, 196deg)); }
 .beam svg { position: absolute; left: 0; top: -500px; opacity: 0; transition: opacity .8s; }
 .ready .beam { transition: transform .75s cubic-bezier(.3, .9, .3, 1); }
 .ready .beam svg { opacity: 1; }
-.home { position: absolute; z-index: 2; left: var(--edge); bottom: 26px; padding: 8px 12px 8px 0; font-size: 16px; text-decoration: none; background: var(--blue); }
+.home { position: absolute; z-index: 1; left: var(--edge); bottom: 26px; padding: 8px 12px 8px 0; font-size: 16px; text-decoration: none; background: var(--blue); }
 .home:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* the secret. Places are % of the lighthouse drawing (900 x 1200) */
+.knock { position: absolute; padding: 0; border: 0; background: none; pointer-events: auto; }
+.house { left: 74.8%; top: 58.2%; width: 18.4%; height: 17.8%; }
+.gate { display: none; left: 56.5%; top: 66%; width: 11.5%; height: 9.5%; }
+.glow { position: absolute; background: var(--orange); opacity: 0; transition: opacity .25s; }
+.window { left: 85.6%; top: 67%; width: 3%; height: 4.3%; }
+.door { left: 59.8%; top: 68.1%; width: 4.9%; height: 6%; border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+.awake .window, .awake .door { opacity: 1; }
+.smoke { position: absolute; left: 82.6%; top: 46.2%; width: 9.2%; height: 12.2%; overflow: visible; opacity: 0; transition: opacity .6s; }
+.smoke path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 60 200; animation: smoke 4.5s linear infinite; }
+.smoke path + path { stroke-dasharray: 42 200; animation-delay: -2.4s; }
+.awake .smoke { opacity: .9; }
+@keyframes smoke { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -130; } }
+
+.castaway { position: absolute; z-index: 4; left: min(40%, 100% - 620px); /* clear of the rock */ bottom: 76px; width: clamp(120px, 12vw, 176px); aspect-ratio: 420 / 260; padding: 0; border: 0; background: none; color: #fff; animation: surface 1s cubic-bezier(.2, .8, .3, 1) both; }
+.castaway .art { display: block; height: 100%; transform-origin: 50% 80%; animation: bob 3.6s ease-in-out infinite alternate; }
+.castaway:hover { color: var(--orange); }
+@keyframes surface { from { opacity: 0; transform: translateY(46px); } }
+@keyframes bob { from { transform: rotate(-5deg); } to { transform: translateY(5px) rotate(5deg); } }
+
+.note { width: min(440px, calc(100vw - 40px)); padding: 40px 38px 32px; border: 0; background: #F5F6F9; color: #21232E; font-size: 20px; line-height: 1.5; }
+.note[open] { animation: unroll .45s cubic-bezier(.2, .8, .3, 1); }
+.note::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: var(--blue); -webkit-mask: url(/me/art/frieze.svg) repeat-x center; mask: url(/me/art/frieze.svg) repeat-x center; }
+.note::backdrop { background: rgb(8 32 96 / .62); }
+.note h2 { margin: 10px 0 12px; font-size: 40px; color: var(--blue); }
+.reply { display: inline-block; margin-top: 24px; padding: 11px 22px; background: var(--blue); color: #fff; font-size: 17px; font-weight: 500; text-decoration: none; }
+.reply:hover { background: var(--orange); color: #21232E; }
+.sign { margin-top: 26px; font: 400 19px/1 var(--serif); color: var(--blue); }
+.shut { position: absolute; right: 12px; top: 28px; display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: var(--blue); }
+.shut:hover { color: #21232E; }
+@keyframes unroll { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ------------------------------------------------------------- top bar */
 
@@ -251,6 +285,9 @@ figcaption a { text-underline-offset: 3px; }
   #menu a::before { left: -22px; }
   .tower { height: min(66vh, 560px); height: min(66svh, 560px); right: -92px; }
   .sea { bottom: -60px; }
+  .house { display: none; } /* cut off by the edge: the lighthouse door takes over */
+  .gate { display: block; }
+  .castaway { left: 34px; bottom: 74px; width: 116px; }
 
   .bar { flex-wrap: wrap; gap: 0 12px; height: auto; padding: 10px 16px 14px; justify-content: space-between; }
   .bar nav { order: 3; flex-basis: 100%; margin: 6px -16px 0; }

@@ -42,6 +42,16 @@ window.PROJECTS = [
   }
 ];
 
+/* ------------------------------------------------- o segredo da página /me
+   Bater à casa do faroleiro (no telemóvel, à porta do farol) faz aparecer uma
+   garrafa no mar, com esta mensagem. subject é o assunto do email. */
+window.BOTTLE = {
+  title: 'You knocked.',
+  text: 'Most people don’t. Write to me and tell me what you’re building.',
+  button: 'write back',
+  subject: 'I found the bottle'
+};
+
 /* ---------------------------------------------------------------- socials
    copy: true mostra um botão para copiar o texto. */
 window.SOCIALS = [

@@ -225,7 +225,7 @@
 
   var aimed = null;
   function aim(el) {
-    aimed = el || $('who');
+    aimed = el || (cover.classList.contains('awake') ? $('castaway') : $('who'));
     var l = lamp.getBoundingClientRect(), t = aimed.getBoundingClientRect();
     var x = l.left + l.width / 2, y = l.top + l.height / 2;
     var a = Math.atan2(t.top + t.height / 2 - y, t.left + Math.min(t.width, 420) / 2 - x) * 180 / Math.PI;
@@ -238,6 +238,25 @@
   menu.addEventListener('pointerover', function (e) { var a = e.target.closest('a'); if (a) aim(a); });
   menu.addEventListener('focusin', function (e) { aim(e.target.closest('a')); });
   menu.addEventListener('pointerleave', function () { aim(); });
+
+  /* ------------------------------------- the secret: somebody is at home */
+
+  var knocks = [].slice.call(cover.querySelectorAll('.knock')), bottle = $('castaway'), note = $('note'), B = window.BOTTLE;
+  function knock() {
+    var awake = cover.classList.toggle('awake');
+    bottle.hidden = !awake;
+    knocks.forEach(function (k) { k.setAttribute('aria-pressed', awake); });
+    $('news').textContent = awake ? 'A light comes on. There is a bottle in the sea.' : '';
+    aim();
+  }
+  if (B) {
+    knocks.forEach(function (k) { k.addEventListener('click', knock); });
+    note.innerHTML = '<form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></form>' +
+      '<h2 id="note-title">' + esc(B.title) + '</h2><p>' + esc(B.text) + '</p>' +
+      '<a class="reply" href="mailto:' + esc(SITE.email) + '?subject=' + encodeURIComponent(B.subject || '') + '">' + esc(B.button) + '</a><p class="sign">' + esc(SITE.name) + '</p>';
+    bottle.addEventListener('click', function () { note.showModal(); });
+    note.addEventListener('click', function (e) { if (e.target === note) note.close(); }); // outside the paper
+  } else knocks.forEach(function (k) { k.remove(); });
 
   /* ------------------------------------------------------------- routing */
 
