@@ -22,7 +22,7 @@
     return '<article class="project"><div class="fade">' +
       '<h2 class="name">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + name + '</a>' : name) + '<span class="spot"></span></h2>' +
       '<p class="note">' + esc(p.pitch) + '</p>' +
-      (url ? '' : '<p class="state">in the making</p>') +
+      (url ? '' : '<p class="state">' + esc(p.state || 'in the making') + '</p>') +
       '</div></article>';
   }
 

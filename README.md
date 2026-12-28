@@ -9,7 +9,7 @@ Site pessoal: um nome, duas ligações e os projetos. HTML, CSS e JavaScript sim
 
 ## Editar
 
-Tudo está em `js/data.js`: nome, frase, email e projetos. Um projeto sem `live` aparece como "in the making".
+Tudo está em `js/data.js`: nome, frase, email e projetos. Um projeto sem `live` não é clicável e mostra o texto de `state` (por omissão, "in the making").
 
 ## Correr localmente
 
