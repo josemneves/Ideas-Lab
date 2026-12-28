@@ -1,6 +1,6 @@
-/* Hashing for the terminal's secret words (easter eggs).
+/* Hashing for the secret words typed on the page (easter eggs).
    The words are never stored in plain text: only their SHA-256 hash is
-   saved in js/easter-eggs.js. The terminal hashes what the visitor types and
+   saved in js/easter-eggs.js. The page hashes what the visitor types and
    compares hashes. Use tools/hash.html to generate the hash for a word. */
 (function () {
   var SALT = 'pltr::';

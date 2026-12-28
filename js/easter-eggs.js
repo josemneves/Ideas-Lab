@@ -1,5 +1,5 @@
 /* ============================================================
-   EASTER EGGS — palavras secretas do terminal
+   EASTER EGGS — palavras secretas, escritas em qualquer parte da página
    ------------------------------------------------------------
    Cada entrada liga o HASH de uma palavra a uma página.
    A palavra nunca fica escrita aqui (só o hash), por isso quem
