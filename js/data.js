@@ -46,6 +46,7 @@ window.PROJECTS = [
    copy: true mostra um botão para copiar o texto. */
 window.SOCIALS = [
   { icon: 'x', label: 'X', text: '@josemneves_', url: 'https://x.com/josemneves_' },
+  { icon: 'linkedin', label: 'LinkedIn', text: 'in/josemneves', url: 'https://www.linkedin.com/in/josemneves/' },
   { icon: 'github', label: 'GitHub', text: 'josemneves', url: 'https://github.com/josemneves' },
   { icon: 'email', label: 'Email', text: 'zmfsneves@gmail.com', url: 'mailto:zmfsneves@gmail.com', copy: true }
 ];
@@ -146,13 +147,14 @@ window.GUIDES = [
         { name: 'Simone', note: 'in Comporta', near: 'Comporta' }
       ] },
       { name: 'Restaurants, for deals & dates', places: [
-        { name: 'Cervejaria Bogotá' },
+        { name: 'Cervejaria Bogotá', note: 'traditional Portuguese tavern' },
         { name: 'Dallas Burger Joint', note: 'burgers', at: [62.38, 86.13] },
         { name: 'Salotto Divino', note: 'Italian', at: [41.5, 63.7] },
         { name: 'Snob Bar', note: 'steak', at: [54.1, 60.4] },
         { name: 'Blade', note: 'steak', at: [56.07, 87.83] },
         { name: 'Coppola', note: 'pizza', at: [46.23, 59.69] },
-        { name: 'Chiringuito', note: 'Portuguese', at: [12.29, 45.97] }
+        { name: 'Chiringuito', note: 'Portuguese', at: [12.29, 45.97] },
+        { name: 'JNcQUOI Frou Frou', note: 'Chinese, Cantonese', at: [60.5, 44.79] }
       ] },
       { name: 'Bars to disappear in', places: [
         { name: 'Procópio', at: [37.29, 36.76] },
@@ -163,7 +165,7 @@ window.GUIDES = [
         { name: 'Secret Garden LX', at: [87.87, 45.03] }
       ] },
       { name: 'High-end bar', places: [
-        { name: 'JNcQUOI Club', at: [61.98, 44.79] }
+        { name: 'JNcQUOI Club', at: [63.6, 44.79] }
       ] }
     ]
   },
