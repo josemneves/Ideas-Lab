@@ -253,7 +253,9 @@
     knocks.forEach(function (k) { k.addEventListener('click', knock); });
     note.innerHTML = '<form method="dialog"><button class="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button></form>' +
       '<h2 id="note-title">' + esc(B.title) + '</h2><p>' + esc(B.text) + '</p>' +
-      '<a class="reply" href="mailto:' + esc(SITE.email) + '?subject=' + encodeURIComponent(B.subject || '') + '">' + esc(B.button) + '</a><p class="sign">' + esc(SITE.name) + '</p>';
+      (B.place ? '<div class="spot"><strong>' + esc(B.place) + '</strong>' + (B.why ? '<p>' + esc(B.why) + '</p>' : '') + '</div>' +
+        link('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(B.place + ' ' + (B.near || '')), 'take me there ↗', 'reply') :
+        '<div class="spot blank"><p>' + esc(B.soon) + '</p></div>') + '<p class="sign">' + esc(SITE.name) + '</p>';
     bottle.addEventListener('click', function () { note.showModal(); });
     note.addEventListener('click', function (e) { if (e.target === note) note.close(); }); // outside the paper
   } else knocks.forEach(function (k) { k.remove(); });

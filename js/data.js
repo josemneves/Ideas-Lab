@@ -44,12 +44,17 @@ window.PROJECTS = [
 
 /* ------------------------------------------------- o segredo da página /me
    Bater à casa do faroleiro (no telemóvel, à porta do farol) faz aparecer uma
-   garrafa no mar, com esta mensagem. subject é o assunto do email. */
+   garrafa no mar, com esta mensagem.
+   - place  o sítio secreto. Enquanto estiver vazio, aparece o texto de soon
+   - why    uma frase tua sobre ele
+   - near   ajuda o Google Maps a encontrá-lo (o botão só aparece com place) */
 window.BOTTLE = {
   title: 'You knocked.',
-  text: 'Most people don’t. Write to me and tell me what you’re building.',
-  button: 'write back',
-  subject: 'I found the bottle'
+  text: 'So here’s the one place I left off the guide.',
+  place: '',
+  why: '',
+  near: 'Lisboa',
+  soon: 'Still choosing it. Come back soon.'
 };
 
 /* ---------------------------------------------------------------- socials
